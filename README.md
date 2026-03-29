@@ -1,9 +1,8 @@
-# UMS IPKG Upload Tool
+# IGEL UMS IPKG Upload Tool
 
-This tool uploads an `.ipkg` file to IGEL UMS using OAuth2 PKCE authentication.
+This tool uploads an `.ipkg` file to IGEL UMS(12) server using user/password authentication to get a token
 
 ## Features
-- Secure PKCE OAuth2 login (no password grant)
 - Configurable via `~/.umsupload` YAML file, environment, or command line
 - Supports per-host token caching
 - SSL certificate validation enabled by default (can be disabled)
