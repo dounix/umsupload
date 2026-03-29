@@ -1,0 +1,6 @@
+# Example IGEL UMS upload config (YAML)
+# this should bin in ~/.umsupload
+base_url: https://ums.example.com:8443
+client_id: webums
+ssl_verify: true
+quiet: false
