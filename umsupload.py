@@ -56,7 +56,7 @@ def parse_args():
     parser.add_argument('--debug', action='store_true', help='Enable debug output')
     parser.add_argument('--auth', choices=['status', 'login', 'logout'], help='Auth actions: check status, login, or logout (purge token)')
     parser.add_argument('--quiet', type=lambda x: str(x).lower() in ('1','true','yes','on'), nargs='?', const=True, help='Suppress upload and status messages unless there is an error')
-    parser.add_argument('--credfromenv', action='store_true', help='Get username and password from UMSUPLOAD_USER and UMSUPLOAD_PASS environment variables')
+    parser.add_argument('--use-env', action='store_true', help='Get username and password from UMSUPLOAD_USER and UMSUPLOAD_PASS environment variables (fails if not set)')
     return parser.parse_args()
 
 
@@ -88,10 +88,14 @@ def main():
         if v is not None:
             config[k] = v
 
-    # If --credfromenv is set, get credentials from environment
-    credfromenv = config.get('credfromenv', False)
-    env_user = os.environ.get('UMSUPLOAD_USER') if credfromenv else None
-    env_pass = os.environ.get('UMSUPLOAD_PASS') if credfromenv else None
+    # If --use-env is set, get credentials from environment and fail if not set
+    use_env = config.get('use_env', False)
+    env_user = os.environ.get('UMSUPLOAD_USER') if use_env else None
+    env_pass = os.environ.get('UMSUPLOAD_PASS') if use_env else None
+    if use_env:
+        if env_user is None or env_pass is None:
+            print("Error: --use-env specified but UMSUPLOAD_USER and/or UMSUPLOAD_PASS environment variables are not set.", file=sys.stderr)
+            sys.exit(1)
 
     # 4. Always use config dict for all logic
     debug = config.get('debug', False)
